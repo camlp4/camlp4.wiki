@@ -1,0 +1,3 @@
+# Lexer
+... <lexer\> takes part of the <front-end\> of a compiler. ...
+

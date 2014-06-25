@@ -13,31 +13,31 @@ priorities of that documentation.
 Camlp4 is a **P**re-**P**rocessor-**P**retty-**P**rinter \(this is what
 the "p4" part stands for\) for the OCaml language.
 
-+     Pre-processor: Camlp4 may be used as a Pre-Processor for the OCaml
++   Pre-processor: Camlp4 may be used as a Pre-Processor for the OCaml
  compiler; the parsing is done by Camlp4, and the OCaml compiler
  resumes the rest of the compilation.
 
-+     Pretty-printer: Camlp4 can pretty print the normal OCaml concrete
++   Pretty-printer: Camlp4 can pretty print the normal OCaml concrete
  syntax or the <revised\> one using a <Pretty-Printer\>. It is
  therefore always possible to have a version of your sources
  compilable by the compiler OCaml without preprocessing.
 
 
 ## Where to begin?
-+     The [[using Camlp4|Using_Camlp4]] page describes how to use the
++   The [[using Camlp4|Using_Camlp4]] page describes how to use the
  various Camlp4 executables.
 
-+     The [[syntax extension tutorial|Syntax_extension_tutorial]] is a
++   The [[syntax extension tutorial|Syntax_extension_tutorial]] is a
  must-see for the new Camlp4 user, as it explains how to create a
  basic [[syntax extension|Syntax_extension]] module.
 
-+     The [[OCaml code generation  tutorial|OCaml_code_generation_tutorial]] provides information
++   The [[OCaml code generation  tutorial|OCaml_code_generation_tutorial]] provides information
  on how to generate OCaml code in Camlp4.
 
-+     The [[full parser tutorial|Full_parser_tutorial]] explains how
++   The [[full parser tutorial|Full_parser_tutorial]] explains how
  to use Camlp4 as a complete parser for a given grammar.
 
-+     [[pa_float|Pa_float]], a simple OCaml extension showing how to
++   [[pa_float|Pa_float]], a simple OCaml extension showing how to
  *locally* transform the AST.
 
 

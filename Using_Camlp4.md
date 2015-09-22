@@ -27,13 +27,13 @@ Here is a table that sums up the different executables functionalities:
 - "3.09 equivalent" only concerns equivalence with quotations in 3.09
  version.
 
- camlp4               host       embedded   reflective   3.09 equivalent
-* * *
- camlp4of             original   original   Yes          N/A
- camlp4rf             revised    revised    Yes          N/A
- camlp4r -parser rq   revised    revised    No           camlp4r q_MLast.cmo
- camlp4orf            original   revised    No           camlp4o q_MLast.cmo
- camlp4oof            original   original   No           N/A
+ camlp4              | host      | embedded  | reflective  | 3.09 equivalent
+---------------------|-----------|-----------|-------------|---------------------
+ camlp4of            | original  | original  | Yes         | N/A
+ camlp4rf            | revised   | revised   | Yes         | N/A
+ camlp4r -parser rq  | revised   | revised   | No          | camlp4r q_MLast.cmo
+ camlp4orf           | original  | revised   | No          | camlp4o q_MLast.cmo
+ camlp4oof           | original  | original  | No          | N/A
 
 A few notes:
 

@@ -18,7 +18,7 @@ the "p4" part stands for\) for the OCaml language.
  resumes the rest of the compilation.
 
 +   Pretty-printer: Camlp4 can pretty print the normal OCaml concrete
- syntax or the <revised\> one using a <Pretty-Printer\>. It is
+ syntax or the revised one using a Pretty-Printer. It is
  therefore always possible to have a version of your sources
  compilable by the compiler OCaml without preprocessing.
 

@@ -84,10 +84,10 @@ activated as a side effect of the functor application:
     module Make (Syntax : Sig.Camlp4Syntax) = struct
       open Sig
       include Syntax
-
+    
       (* code of the syntax extension *)
     end
-
+    
     let module M = Register.OCamlSyntaxExtension Id Make in ()
 
 The code of the syntax extension first declares the `float_subst` class
@@ -95,12 +95,12 @@ above and then uses it to EXTEND Caml syntax with:
 
     EXTEND Gram
     GLOBAL: expr;
-        
+    
     expr: LEVEL "simple"
           [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
           ]
         ;
-      END</pre>`
+    END</pre>`
 
 # Compiling the extension
 Suppose the code is in the file `pa_float.ml`. Compile it to an object
@@ -109,18 +109,18 @@ file with:
     ocamlc -o pa_float.cmo -I +camlp4 camlp4lib.cma -pp camlp4of.opt  -c pa_float.ml
 
 # Full code
-
+    
     module Id = struct
       let name = "pa_float"
       let version = "1.0"
     end
-
+    
     open Camlp4
-
+    
     module Make (Syntax : Sig.Camlp4Syntax) = struct
       open Sig
       include Syntax
-
+    
       class float_subst _loc = object
         inherit Ast.map as super
         method _Loc_t _ = _loc
@@ -134,56 +134,58 @@ file with:
             let f = float(int_of_string i) in <:expr< $`flo:f$ >>
           | e -> super#expr e
       end;;
-
+    
       EXTEND Gram
         GLOBAL: expr;
-
+    
         expr: LEVEL "simple"
         [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
         ]
         ;
       END
     end
-
+    
     let module M = Register.OCamlSyntaxExtension Id Make in ()
 
 The following changes are needed to get the above code to compile \(OCaml
-≥ 3.10.1 and 3.11+dev12\): ``<pre>module Id = struct
-  let name = "pa_float"
-  let version = "1.0"
-end
+≥ 3.10.1 and 3.11+dev12\): 
 
-open Camlp4
-
-module Make (Syntax : Sig.Camlp4Syntax) = struct
-  open Sig
-  include Syntax
-
-  class ['a] float_subst _loc = object
-    inherit Ast.map as super
-    method _Loc_t (_ : 'a) = _loc
-    method expr =
-      function
-      | <:expr< ( + ) >> -> <:expr< ( +. ) >>
-      | <:expr< ( - ) >> -> <:expr< ( -. ) >>
-      | <:expr< ( * ) >> -> <:expr< ( *. ) >>
-      | <:expr< ( / ) >> -> <:expr< ( /. ) >>
-      | <:expr< $int:i$ >> ->
-        let f = float(int_of_string i) in <:expr< $`flo:f$ >>
-      | e -> super#expr e
-  end;;
-
-  EXTEND Gram
-    GLOBAL: expr;
-
-    expr: LEVEL "simple"
-    [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
-    ]
-    ;
-  END
-end
-
-let module M = Register.OCamlSyntaxExtension(Id)(Make) in ()</pre>``
+    module Id = struct
+      let name = "pa_float"
+      let version = "1.0"
+    end
+    
+    open Camlp4
+    
+    module Make (Syntax : Sig.Camlp4Syntax) = struct
+      open Sig
+      include Syntax
+    
+      class ['a] float_subst _loc = object
+        inherit Ast.map as super
+        method _Loc_t (_ : 'a) = _loc
+        method expr =
+          function
+          | <:expr< ( + ) >> -> <:expr< ( +. ) >>
+          | <:expr< ( - ) >> -> <:expr< ( -. ) >>
+          | <:expr< ( * ) >> -> <:expr< ( *. ) >>
+          | <:expr< ( / ) >> -> <:expr< ( /. ) >>
+          | <:expr< $int:i$ >> ->
+            let f = float(int_of_string i) in <:expr< $`flo:f$ >>
+          | e -> super#expr e
+      end;;
+    
+      EXTEND Gram
+        GLOBAL: expr;
+    
+        expr: LEVEL "simple"
+        [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
+        ]
+        ;
+      END
+    end
+    
+    let module M = Register.OCamlSyntaxExtension(Id)(Make) in ()</pre>``
 
 # Extending pa_float for other modules
 This is a change to pa_float to allow using other modules, with a
@@ -263,4 +265,3 @@ end
 let module M = Register.OCamlSyntaxExtension(Id) in
 let module M' = M(Make) in
 ()</pre>``
-

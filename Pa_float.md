@@ -6,19 +6,19 @@ We want to create a syntax extension alike the
 [FLOAT](http://martin.jambon.free.fr/extend-ocaml-syntax.html#replacing)
 one of Martin Jambon. More precisely, we want
 
-`<pre>let x = Float.( 3/2 - sqrt (1/3) )
-let f x =
-  Float.( 
-    let pi = acos(-1) in
-    x/(2*pi) - x**(2/3)
-  )</pre>`
+    let x = Float.( 3/2 - sqrt (1/3) )
+    let f x =
+      Float.( 
+        let pi = acos(-1) in
+        x/(2*pi) - x**(2/3)
+      )
 
 to be translated into
 
-`<pre>let x = (3. /. 2.) -. (sqrt (1. /. 3.))
-let f x =
-  let pi = acos(-1.) in
-  x /. (2. *. pi) -. x**(2. /. 3.)</pre>`
+    let x = (3. /. 2.) -. (sqrt (1. /. 3.))
+    let f x =
+      let pi = acos(-1.) in
+      x /. (2. *. pi) -. x**(2. /. 3.)</pre>`
 
 # Expression transformation
 Let us rephrase our goal. Given an expression of the form
@@ -34,106 +34,118 @@ The new Camlp4 offers an easy way to define such functions by inheriting
 from the class `Ast.map` and overriding some methods, in our case
 `expr`. Thanks to quotations to match the abstract syntax tree, the
 transformation code looks very natural:
-``<pre>class float_subst _loc = object
-    inherit Ast.map as super
-    method _Loc_t _ = _loc
-    method expr =
-      function
-      | <:expr< ( + ) >> -> <:expr< ( +. ) >>
-      | <:expr< ( - ) >> -> <:expr< ( -. ) >>
-      | <:expr< ( * ) >> -> <:expr< ( *. ) >>
-      | <:expr< ( / ) >> -> <:expr< ( /. ) >>
-      | <:expr< $int:i$ >> ->
-        let f = float(int_of_string i) in <:expr< $`flo:f$ >>
-      | e -> super#expr e
-  end</pre>`` Note the active antiquotation ``$`flo:f$`` that expects
+
+    class float_subst _loc = object
+        inherit Ast.map as super
+        method _Loc_t _ = _loc
+        method expr =
+          function
+          | <:expr< ( + ) >> -> <:expr< ( +. ) >>
+          | <:expr< ( - ) >> -> <:expr< ( -. ) >>
+          | <:expr< ( * ) >> -> <:expr< ( *. ) >>
+          | <:expr< ( / ) >> -> <:expr< ( /. ) >>
+          | <:expr< $int:i$ >> ->
+            let f = float(int_of_string i) in <:expr< $`flo:f$ >>
+          | e -> super#expr e
+      end
+
+Note the active antiquotation ``$`flo:f$`` that expects
 a float instead of a string representing a float.
 
 We can easily test our expression mapper in the toplevel:
-`<pre>        OCaml version 3.11+dev2 (2007-05-08)
-
-# #load "camlp4of.cma";;
-    Camlp4 Parsing version 3.11+dev2 (2007-05-08)
-# open Camlp4.PreCast;;
-# let _loc = Loc.ghost;;
-val _loc : Camlp4.PreCast.Loc.t = <abstr>
-# (* declare the float_subst object *)
-# let ast = (new float_subst _loc)#expr <:expr< 3/2 - sqrt (1/3) >>;;
-val ast : Camlp4.PreCast.Ast.expr = (* the AST is displayed *)
-# Printers.OCaml.print_implem <:str_item< let _ = $ast$ >>;;
-let _ = (3. /. 2.) -. (sqrt (1. /. 3.));;
-- : unit = ()</pre>`
+    
+        OCaml version 3.11+dev2 (2007-05-08)
+    # #load "camlp4of.cma";;
+        Camlp4 Parsing version 3.11+dev2 (2007-05-08)
+    # open Camlp4.PreCast;;
+    # let _loc = Loc.ghost;;
+    val _loc : Camlp4.PreCast.Loc.t = <abstr>
+    # (* declare the float_subst object *)
+    # let ast = (new float_subst _loc)#expr <:expr< 3/2 - sqrt (1/3) >>;;
+    val ast : Camlp4.PreCast.Ast.expr = (* the AST is displayed *)
+    # Printers.OCaml.print_implem <:str_item< let _ = $ast$ >>;;
+    let _ = (3. /. 2.) -. (sqrt (1. /. 3.));;
+    - : unit = ()
 
 # Local binding
 Now we want to trigger this expression transformation inside the
 `Float.( ... )` parenthesis. We will register this new construction
 using the functor based approach. First we define a module identifying
-our syntax extension: `<pre>module Id = struct
-  let name = "pa_float"
-  let version = "1.0"
-end</pre>` Then the extension is declared inside the functor `Make` and
+our syntax extension: 
+
+    module Id = struct
+      let name = "pa_float"
+      let version = "1.0"
+    end
+
+Then the extension is declared inside the functor `Make` and
 activated as a side effect of the functor application:
-`<pre>module Make (Syntax : Sig.Camlp4Syntax) = struct
-  open Sig
-  include Syntax
 
-  (* code of the syntax extension *)
-end
+    module Make (Syntax : Sig.Camlp4Syntax) = struct
+      open Sig
+      include Syntax
 
-let module M = Register.OCamlSyntaxExtension Id Make in ()</pre>`
+      (* code of the syntax extension *)
+    end
+
+    let module M = Register.OCamlSyntaxExtension Id Make in ()
 
 The code of the syntax extension first declares the `float_subst` class
-above and then uses it to EXTEND Caml syntax with: `<pre>EXTEND Gram
-    GLOBAL: expr;
+above and then uses it to EXTEND Caml syntax with: 
 
+    EXTEND Gram
+    GLOBAL: expr;
+        
     expr: LEVEL "simple"
-    [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
-    ]
-    ;
-  END</pre>`
+          [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
+          ]
+        ;
+      END</pre>`
 
 # Compiling the extension
 Suppose the code is in the file `pa_float.ml`. Compile it to an object
 file with:
-`<pre>ocamlc -o pa_float.cmo -I +camlp4 camlp4lib.cma -pp camlp4of.opt  -c pa_float.ml</pre>`
+    
+    ocamlc -o pa_float.cmo -I +camlp4 camlp4lib.cma -pp camlp4of.opt  -c pa_float.ml
 
 # Full code
-``<pre>module Id = struct
-  let name = "pa_float"
-  let version = "1.0"
-end
 
-open Camlp4
+    module Id = struct
+      let name = "pa_float"
+      let version = "1.0"
+    end
 
-module Make (Syntax : Sig.Camlp4Syntax) = struct
-  open Sig
-  include Syntax
+    open Camlp4
 
-  class float_subst _loc = object
-    inherit Ast.map as super
-    method _Loc_t _ = _loc
-    method expr =
-      function
-      | <:expr< ( + ) >> -> <:expr< ( +. ) >>
-      | <:expr< ( - ) >> -> <:expr< ( -. ) >>
-      | <:expr< ( * ) >> -> <:expr< ( *. ) >>
-      | <:expr< ( / ) >> -> <:expr< ( /. ) >>
-      | <:expr< $int:i$ >> ->
-        let f = float(int_of_string i) in <:expr< $`flo:f$ >>
-      | e -> super#expr e
-  end;;
+    module Make (Syntax : Sig.Camlp4Syntax) = struct
+      open Sig
+      include Syntax
 
-  EXTEND Gram
-    GLOBAL: expr;
+      class float_subst _loc = object
+        inherit Ast.map as super
+        method _Loc_t _ = _loc
+        method expr =
+          function
+          | <:expr< ( + ) >> -> <:expr< ( +. ) >>
+          | <:expr< ( - ) >> -> <:expr< ( -. ) >>
+          | <:expr< ( * ) >> -> <:expr< ( *. ) >>
+          | <:expr< ( / ) >> -> <:expr< ( /. ) >>
+          | <:expr< $int:i$ >> ->
+            let f = float(int_of_string i) in <:expr< $`flo:f$ >>
+          | e -> super#expr e
+      end;;
 
-    expr: LEVEL "simple"
-    [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
-    ]
-    ;
-  END
-end
+      EXTEND Gram
+        GLOBAL: expr;
 
-let module M = Register.OCamlSyntaxExtension Id Make in ()</pre>``
+        expr: LEVEL "simple"
+        [ [ "Float"; "."; "("; e = SELF; ")" -> (new float_subst _loc)#expr e ]
+        ]
+        ;
+      END
+    end
+
+    let module M = Register.OCamlSyntaxExtension Id Make in ()
 
 The following changes are needed to get the above code to compile \(OCaml
 ≥ 3.10.1 and 3.11+dev12\): ``<pre>module Id = struct

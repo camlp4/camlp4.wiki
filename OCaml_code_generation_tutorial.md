@@ -22,42 +22,44 @@ extending OCaml syntax.
 So we start with the following syntax extension:
 
 ### Header
-`<pre>open Camlp4.PreCast
 
-type vec =
-    | Scalar of string
-    | Vector of string list
-    | Sum of vec * vec
-    | ScalarProduct of vec * vec
-
-let expression = Gram.Entry.mk "expression"</pre>`
+    open Camlp4.PreCast
+    
+    type vec =
+        | Scalar of string
+        | Vector of string list
+        | Sum of vec * vec
+        | ScalarProduct of vec * vec
+    
+    let expression = Gram.Entry.mk "expression"
 
 We define our vector type as being either a scalar, a vector, a sum of
 two vectors, or a scalar product. As before, we have our global
 expression entry "expression".
 
 ### EXTEND statement
-``<pre>EXTEND Gram
-  GLOBAL: expression;
 
-  expression:
-    [ "sum" LEFTA
-      [ x = SELF; "+"; y = SELF -> Sum (x, y) ]
-    | "scalar" LEFTA
-      [ x = SELF; "*"; y = SELF -> ScalarProduct (x, y) ]
-    | "simple" NONA
-      [ "("; e = SELF; ")" -> e
-      | s = scalar -> Scalar s
-      | v = vector -> v ] ];
-
-  scalar:
-    [ [ `INT (i, _) -> string_of_float (float i)
-    | `FLOAT (_, f) -> f ] ];
-
-  vector:
-    [ [ "["; v = LIST1 [ s = scalar -> s ] SEP ","; "]" -> Vector v ] ];
-
-END</pre>``
+    EXTEND Gram
+      GLOBAL: expression;
+    
+      expression:
+        [ "sum" LEFTA
+          [ x = SELF; "+"; y = SELF -> Sum (x, y) ]
+        | "scalar" LEFTA
+          [ x = SELF; "*"; y = SELF -> ScalarProduct (x, y) ]
+        | "simple" NONA
+          [ "("; e = SELF; ")" -> e
+          | s = scalar -> Scalar s
+          | v = vector -> v ] ];
+    
+      scalar:
+        [ [ `INT (i, _) -> string_of_float (float i)
+        | `FLOAT (_, f) -> f ] ];
+    
+      vector:
+        [ [ "["; v = LIST1 [ s = scalar -> s ] SEP ","; "]" -> Vector v ] ];
+    
+    END
 
 In addition to what we've seen in the [[Syntax extension tutorial|Syntax_extension_tutorial]], we have \`FLOAT \(whose
 meaning should not be too hard to guess\), and LIST1\. LIST1 will try to
@@ -72,7 +74,8 @@ entered it: "3.0000" will be printed "3.0000", not "3.". But here, since
 we convert integers to float, we have a mixed solution.
 
 ### Defining the location
-`<pre>let _loc = Loc.mk "<string>" </pre>`
+
+    let _loc = Loc.mk "<string>"
 
 A location is necessary in order to build syntactic trees. In our small
 example we don't need to have several locations so we create one named
@@ -80,9 +83,10 @@ example we don't need to have several locations so we create one named
 giving a location in parameter, "_loc" will be automatically given.
 
 ### Parsing
-`<pre>let parse_and_generate_code str =
-  let e = Gram.parse_string expression _loc str in
-   (* generate_code *) e</pre>`
+
+    let parse_and_generate_code str =
+      let e = Gram.parse_string expression _loc str in
+       (* generate_code *) e
 
 We will define the "generate_code" function in the second part of this
 tutorial. Then you will need to remove the comment. Note that we have to
@@ -90,12 +94,13 @@ explicitly give the location in parameter of the "Gram.parse_string"
 function.
 
 ### Main
-`<pre>let _ =
-  print_string "# ";
-    let str = read_line () in
-    let e = parse_and_generate_code str in
-            ignore (e)
-</pre>`
+
+    let _ =
+      print_string "# ";
+        let str = read_line () in
+        let e = parse_and_generate_code str in
+                ignore (e)
+    
 
 This main will be modified in order to display the syntactic tree that
 we are going to build.
@@ -126,14 +131,13 @@ quotations.
 
 So here is our completed main :
 
-`<pre>
-let _ =
-    print_string "# ";
-    let str = read_line () in
-    let e = parse_and_generate_code str in      
-        let ast_e = <:expr< $e$ >> in
-        Camlp4.PreCast.Printers.OCaml.print_implem <:str_item< let _ = let res = $ast_e$ in print_float res >> 
-</pre>`
+    let _ =
+        print_string "# ";
+        let str = read_line () in
+        let e = parse_and_generate_code str in      
+            let ast_e = <:expr< $e$ >> in
+            Camlp4.PreCast.Printers.OCaml.print_implem <:str_item< let _ = let res = $ast_e$ in print_float res >> 
+
 
 Let's detail this a little :
 
@@ -155,33 +159,29 @@ the "unbound variable" error.
 Since we only parse expressions, we will only need the \<:expr\< .. >\>
 quotation.
 
-`<pre>
-let rec generate_code = function 
-    | Scalar s -> <:expr< $flo:s$ >>
-</pre>`
+    let rec generate_code = function 
+        | Scalar s -> <:expr< $flo:s$ >>
+
 
 \\$flo:s\\$ means the value of "s" as float
 
-`<pre>
-| Vector vlist -> List.fold_right 
-            (fun x l -> <:expr< $flo:x$ :: $l$ >>) 
-             vlist 
-            <:expr< [] >>
-</pre>`
+
+    | Vector vlist -> List.fold_right 
+                (fun x l -> <:expr< $flo:x$ :: $l$ >>) 
+                 vlist 
+                <:expr< [] >>
 
 This creates the expression of the float list representing the vector.
 The way of creating an AST representing a list is a little complicated.
 I used the warning found in the Ocaml documentation
 [http://caml.inria.fr/pub/old_caml_site/camlp4/manual/manual010.html#toc36](http://caml.inria.fr/pub/old_caml_site/camlp4/manual/manual010.html#toc36)
 
-`<pre>
-| Sum (v1, v2) -> let ast_v1 = generate_code  v1
-          and ast_v2 = generate_code  v2
-          in
-            (match (v1, v2) with
-            | Scalar _, Scalar _    -> <:expr< ( +. ) $ast_v1$ $ast_v2$ >>
-            |  _, _         -> <:expr< List.map2 ( +. ) $ast_v1$ $ast_v2$ >>)
-</pre>`
+    | Sum (v1, v2) -> let ast_v1 = generate_code  v1
+              and ast_v2 = generate_code  v2
+              in
+                (match (v1, v2) with
+                | Scalar _, Scalar _    -> <:expr< ( +. ) $ast_v1$ $ast_v2$ >>
+                |  _, _         -> <:expr< List.map2 ( +. ) $ast_v1$ $ast_v2$ >>)
 
 We recursively generate the AST for the Sum expression parameters and we
 check if we want to sum 2 scalars or 2 things asserted to be vectors. In
@@ -191,19 +191,17 @@ vectors. Remark : if we want to sum a scalar and a vector the code will
 be generated with no error but it will crash when compiling \("this
 function is float but is here used with float list" message\)
 
-`<pre>
-| ScalarProduct (v1, v2) ->let ast_v1 = generate_code  v1
-               and ast_v2 = generate_code  v2
-               in
-                (match (v1, v2) with
-                | Scalar _, Scalar _ -> <:expr< ( *. ) $ast_v1$ $ast_v2$ >>
-                | Scalar _, _        -> <:expr< List.map ( fun a -> a *. $ast_v1$ ) $ast_v2$  >>
-                | _, Scalar _        -> <:expr< List.map ( fun a -> a *. $ast_v2$ ) $ast_v1$ >>
-                | _, _           -> <:expr< List.fold_right 
+    | ScalarProduct (v1, v2) ->let ast_v1 = generate_code  v1
+                   and ast_v2 = generate_code  v2
+                   in
+                    (match (v1, v2) with
+                    | Scalar _, Scalar _ -> <:expr< ( *. ) $ast_v1$ $ast_v2$ >>
+                    | Scalar _, _        -> <:expr< List.map ( fun a -> a *. $ast_v1$ ) $ast_v2$  >>
+                    | _, Scalar _        -> <:expr< List.map ( fun a -> a *. $ast_v2$ ) $ast_v1$ >>
+                    | _, _           -> <:expr< List.fold_right 
                                                                    ( +. ) 
                                                                    (List.map2 ( *. ) $ast_v1$ $ast_v2$ ) 
                                                                     0. >>)
-</pre>`
 
 This will do nearly the same thing as above for ScalarProduct
 expressions.

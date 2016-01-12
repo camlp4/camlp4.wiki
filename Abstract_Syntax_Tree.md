@@ -25,9 +25,7 @@ AST
 
 <tr>
 <td>
-```
-<:ident< a . b >>
-```
+\<:ident\< a . b \>\>
 
 </td>
 <td>

@@ -5,7 +5,7 @@ programs:
 ## Identifiers
 
 <table border="1" cellspacing="0" cellpadding="2" align="center">
-` `
+` `
 
 <tr>
 <th>
@@ -21,7 +21,7 @@ AST
 
 </th>
 </tr>
-` `
+` `
 
 <tr>
 <td>
@@ -37,11 +37,11 @@ IdAcc of Loc.t and ident and ident
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ident< a b >>`
+`&lt;:ident&lt; a b &gt;&gt;
 
 </td>
 <td>
@@ -53,11 +53,11 @@ IdApp of Loc.t and ident and ident
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ident< $lid:i$ >>`
+`&lt;:ident&lt; \$lid:i\$ &gt;&gt;
 
 </td>
 <td>
@@ -69,11 +69,11 @@ IdLid of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ident< $uid:i$ >>`
+`&lt;:ident&lt; $uid:i$ &gt;&gt;
 
 </td>
 <td>
@@ -85,11 +85,11 @@ IdUid of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ident< $anti:s$ >>`
+`&lt;:ident&lt; $anti:s$ &gt;&gt;
 
 </td>
 <td>
@@ -101,11 +101,11 @@ IdAnt of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ident< $list:x$ >>`
+`&lt;:ident&lt; $list:x$ &gt;&gt;
 
 </td>
 <td>
@@ -122,7 +122,7 @@ Ast.idAcc\_of\_list x
 ## Types
 
 <table border="1" cellspacing="0" cellpadding="2" align="center">
-` `
+` `
 
 <tr>
 <th>
@@ -138,11 +138,11 @@ AST
 
 </th>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< >>`
+&lt;:ctyp&lt; &gt;&gt;
 
 </td>
 <td>
@@ -154,11 +154,11 @@ TyNil of Loc.t
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t as t >>`
+&lt;:ctyp&lt; t as t &gt;&gt;
 
 </td>
 <td>
@@ -170,11 +170,11 @@ TyAli of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< _ >>`
+&lt;:ctyp&lt; _ &gt;&gt;
 
 </td>
 <td>
@@ -186,11 +186,11 @@ TyAny of Loc.t
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t t >>`
+&lt;:ctyp&lt; t t &gt;&gt;
 
 </td>
 <td>
@@ -202,11 +202,11 @@ TyApp of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t -> t >>`
+&lt;:ctyp&lt; t -> t &gt;&gt;
 
 </td>
 <td>
@@ -218,11 +218,11 @@ TyArr of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< #i >>`
+&lt;:ctyp&lt; #i &gt;&gt;
 
 </td>
 <td>
@@ -234,11 +234,11 @@ TyCls of Loc.t and ident
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< ~ label : ctyp >>`
+&lt;:ctyp&lt; ~ label : ctyp &gt;&gt;
 
 </td>
 <td>
@@ -250,11 +250,11 @@ TyLab of Loc.t and string and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< $id:i$ >>`
+&lt;:ctyp&lt; $id:i$ &gt;&gt;
 
 </td>
 <td>
@@ -266,11 +266,11 @@ TyId of Loc.t and ident
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< $lid:i$ >>`
+&lt;:ctyp&lt; $lid:i$ &gt;&gt;
 
 </td>
 <td>
@@ -280,11 +280,11 @@ TyId (\_, IdLid (\_, i))
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< $uid:i$ >>`
+&lt;:ctyp&lt; $uid:i$ &gt;&gt;
 
 </td>
 <td>
@@ -294,11 +294,11 @@ TyId (\_, IdUid (\_, i))
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t == t >>`
+&lt;:ctyp&lt; t == t &gt;&gt;
 
 </td>
 <td>
@@ -310,11 +310,11 @@ TyMan of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< type t 'a 'b 'c = t constraint t = t constraint t = t >>`
+&lt;:ctyp&lt; type t 'a 'b 'c = t constraint t = t constraint t = t &gt;&gt;
 
 </td>
 <td>
@@ -326,11 +326,11 @@ TyDcl of Loc.t and string and list ctyp and ctyp and list (ctyp \* ctyp)
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< < (t)? (..)? > >>`
+&lt;:ctyp&lt; < (t)? (..)? > &gt;&gt;
 
 </td>
 <td>
@@ -342,11 +342,11 @@ TyObj of Loc.t and ctyp and row\_var\_flag
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< ? label : ctyp >>`
+&lt;:ctyp&lt; ? label : ctyp &gt;&gt;
 
 </td>
 <td>
@@ -358,11 +358,11 @@ TyOlb of Loc.t and string and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< ! t . t >>`
+&lt;:ctyp&lt; ! t . t &gt;&gt;
 
 </td>
 <td>
@@ -374,11 +374,11 @@ TyPol of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< 's >>`
+&lt;:ctyp&lt; 's &gt;&gt;
 
 </td>
 <td>
@@ -390,11 +390,11 @@ TyQuo of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< +'s >>`
+&lt;:ctyp&lt; +'s &gt;&gt;
 
 </td>
 <td>
@@ -406,11 +406,11 @@ TyQuP of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< -'s >>`
+&lt;:ctyp&lt; -'s &gt;&gt;
 
 </td>
 <td>
@@ -422,11 +422,11 @@ TyQuM of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< \`s >>`
+&lt;:ctyp&lt; \`s &gt;&gt;
 
 </td>
 <td>
@@ -438,11 +438,11 @@ TyVrn of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< { t } >>`
+&lt;:ctyp&lt; { t } &gt;&gt;
 
 </td>
 <td>
@@ -454,11 +454,11 @@ TyRec of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t : t >>`
+&lt;:ctyp&lt; t : t &gt;&gt;
 
 </td>
 <td>
@@ -470,11 +470,11 @@ TyCol of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t; t >>`
+&lt;:ctyp&lt; t; t &gt;&gt;
 
 </td>
 <td>
@@ -486,11 +486,11 @@ TySem of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t, t >>`
+&lt;:ctyp&lt; t, t &gt;&gt;
 
 </td>
 <td>
@@ -502,11 +502,11 @@ TyCom of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< [ t ] >>`
+&lt;:ctyp&lt; [ t ] &gt;&gt;
 
 </td>
 <td>
@@ -518,11 +518,11 @@ TySum of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t of t >>`
+&lt;:ctyp&lt; t of t &gt;&gt;
 
 </td>
 <td>
@@ -534,11 +534,11 @@ TyOf of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t and t >>`
+&lt;:ctyp&lt; t and t &gt;&gt;
 
 </td>
 <td>
@@ -550,11 +550,11 @@ TyAnd of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t | t >>`
+&lt;:ctyp&lt; t | t &gt;&gt;
 
 </td>
 <td>
@@ -566,11 +566,11 @@ TyOr of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< private t >>`
+&lt;:ctyp&lt; private t &gt;&gt;
 
 </td>
 <td>
@@ -582,11 +582,11 @@ TyPrv of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< mutable t >>`
+&lt;:ctyp&lt; mutable t &gt;&gt;
 
 </td>
 <td>
@@ -598,11 +598,11 @@ TyMut of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< ( t ) >> or <:ctyp< $tup:t$ >>`
+&lt;:ctyp&lt; ( t ) >> or <:ctyp< $tup:t$ &gt;&gt;
 
 </td>
 <td>
@@ -614,11 +614,11 @@ TyTup of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t * t >>`
+&lt;:ctyp&lt; t * t &gt;&gt;
 
 </td>
 <td>
@@ -630,11 +630,11 @@ TySta of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< [ = t ] >>`
+&lt;:ctyp&lt; [ = t ] &gt;&gt;
 
 </td>
 <td>
@@ -646,132 +646,132 @@ TyVrnEq of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< [ > t ] >>`
+&lt;:ctyp&lt; [ > t ] &gt;&gt;
 
 </td>
-`     `
+`     `
 
 <td>
 open polymorphic variant type
 
 </td>
-`     `
+`     `
 
 <td>
 TyVrnSup of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< [ < t ] >>`
+&lt;:ctyp&lt; [ < t ] &gt;&gt;
 
 </td>
-`     `
+`     `
 
 <td>
 closed polymorphic variant type with no known tags
 
 </td>
-`     `
+`     `
 
 <td>
 TyVrnInf of Loc.t and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< [ < t > t ] >>`
+&lt;:ctyp&lt; [ < t > t ] &gt;&gt;
 
 </td>
-`     `
+`     `
 
 <td>
 closed polymorphic variant type with some known tags
 
 </td>
-`     `
+`     `
 
 <td>
 TyVrnInfSup of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< t & t >>`
+&lt;:ctyp&lt; t & t &gt;&gt;
 
 </td>
-`     `
+`     `
 
 <td>
 conjuntive type in polymorphic variants
 
 </td>
-`     `
+`     `
 
 <td>
 TyAmp of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< $t1$ of & $t2$ >>`
+&lt;:ctyp&lt; $t1$ of & $t2$ &gt;&gt;
 
 </td>
-`     `
+`     `
 
 <td>
 Special (impossible) constructor (t1) that has both no arguments and
 arguments compatible with t2 at the same time.
 
 </td>
-`     `
+`     `
 
 <td>
 TyOfAmp of Loc.t and ctyp and ctyp
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< ( module $mtyp:`[mod_type](#Module_types)`$ ) >>`
+&lt;:ctyp&lt; ( module \$mtyp:[mod\_type](#Module_types)\$ ) &gt;&gt;
 
 </td>
-`   `
+`   `
 
 <td>
 module package type
 
 </td>
-`   `
+`   `
 
 <td>
 TyPkg of Loc.t and [module\_type](#Module_types)
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< $anti:s$ >>`
+&lt;:ctyp&lt; $anti:s$ &gt;&gt;
 
 </td>
 <td>
@@ -783,11 +783,11 @@ TyAnt of Loc.t and string
 
 </td>
 </tr>
-` `
+` `
 
 <tr>
 <td>
-`<:ctyp< $list:x$ >>`
+&lt;:ctyp&lt; $list:x$ &gt;&gt;
 
 </td>
 <td>

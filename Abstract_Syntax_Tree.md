@@ -57,7 +57,7 @@ IdApp of Loc.t and ident and ident
 
 <tr>
 <td>
-`&lt;:ident&lt; \$lid:i\$ &gt;&gt;
+`&lt;:ident&lt; $lid:i$ &gt;&gt;
 
 </td>
 <td>
@@ -751,7 +751,7 @@ TyOfAmp of Loc.t and ctyp and ctyp
 
 <tr>
 <td>
-&lt;:ctyp&lt; ( module \$mtyp:[mod\_type](#Module_types)\$ ) &gt;&gt;
+&lt;:ctyp&lt; ( module $mtyp:[mod\_type](#Module_types)$ ) &gt;&gt;
 
 </td>
 `   `

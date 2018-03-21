@@ -49,7 +49,8 @@ A few notes:
 Those executables are actually syntactic sugar for calling camlp4 with
 different modules, as can be seen using the **-loaded-modules** option:
 
-`<pre>$ camlp4 -loaded-modules
+```shell
+$ camlp4 -loaded-modules
 
 $ camlp4o -loaded-modules
 Camlp4.Printers.OCaml
@@ -65,7 +66,8 @@ Camlp4ListComprenhsion
 Camlp4MacroParser
 Camlp4OCamlRevisedParserParser
 Camlp4QuotationExpander
-Camlp4RevisedParserParser</pre>`
+Camlp4RevisedParserParser
+```
 
 As you can see, the **camlp4** executable does not load any modules.
 
@@ -136,33 +138,47 @@ dealing with the cryptic "Syntax error" message:
 Consider the following code: `<pre>let a = (5 + )</pre>`
 
 And the error messages, without and with pre-processing:
-`<pre>$ ocamlc error.ml
+```shell
+$ ocamlc error.ml
 File "error.ml", line 1, characters 13-14:
-Syntax error</pre>`
+Syntax error
+```
 
-`<pre>$ ocamlc -pp camlp4o.opt error.ml
+```shell
+$ ocamlc -pp camlp4o.opt error.ml
 File "error.ml", line 1, characters 9-10:
 Parse error: [expr] expected after [infix operator (level 2) (start with '+', '-')] (in [expr])
-Preprocessor error</pre>`
+Preprocessor error
+```
 
 ## How to pre-process?
 Using the "-pp" option, as follows:
 
-`<pre>ocamlc -pp <camlp4 command> <implementation (.ml) or interface (.mli) file></pre>`
+```shell
+ocamlc -pp <camlp4 command> <implementation (.ml) or interface (.mli) file>
+```
 
 Note that you may force parsing of a file as an implementation \(using
 **-impl**\) or an interface \(using **-intf**\), regardless of the file
 extension.
 
 Pre-processing a file written in regular syntax:
-`<pre>ocamlc -pp camlp4o.opt my_file.ml</pre>`
+```shell
+ocamlc -pp camlp4o.opt my_file.ml
+```
 
 Pre-processing a file written in revised syntax:
-`<pre>ocamlc -pp camlp4r.opt my_file.ml</pre>`
+```shell
+ocamlc -pp camlp4r.opt my_file.ml
+```
 
 Pre-processing a syntax extension written in original syntax:
-`<pre>ocamlc -I +camlp4 -pp camlp4of.opt my_file.ml</pre>`
+```shell
+ocamlc -I +camlp4 -pp camlp4of.opt my_file.ml
+```
 
 Pre-processing a syntax extension written in revised syntax:
-`<pre>ocamlc -I +camlp4 -pp camlp4rf.opt my_file.ml</pre>`
+```shell
+ocamlc -I +camlp4 -pp camlp4rf.opt my_file.ml
+```
 
